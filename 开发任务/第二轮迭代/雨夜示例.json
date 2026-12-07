@@ -1,0 +1,19 @@
+{
+  "id": "rain-night",
+  "name": "雨夜",
+  "version": 1,
+  "margins": {
+    "top": 32,
+    "right": 35,
+    "bottom": 25,
+    "left": 71
+  },
+  "backgroundColor": "#2B3543",
+  "image": null,
+  "textColor": "#FFF3E4",
+  "mutedColor": "#E3D3C4",
+  "panelColor": "#233140",
+  "accentColor": "#F3B376",
+  "hitColor": "#F3D99F",
+  "hitTextColor": "#32230F"
+}

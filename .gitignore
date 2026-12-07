@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+发布/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*
+/src/LocalWriter/Themes/Cyrene/diary-scene.png
+/src/LocalWriter/Themes/Cyrene/blog-scene.png
+/src/LocalWriter/Themes/Cyrene/fate-arrow.jpg
+/src/LocalWriter/Themes/Cyrene/poem-scene.png

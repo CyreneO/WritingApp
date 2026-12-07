@@ -1,0 +1,150 @@
+<UserControl x:Class="LocalWriter.PoetryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:LocalWriter">
+    <UserControl.Resources>
+        <Style TargetType="TextBox" BasedOn="{StaticResource EditorTextBox}" />
+        <Style TargetType="ListBox" BasedOn="{StaticResource EditorListBox}" />
+        <Style TargetType="ListBoxItem" BasedOn="{StaticResource EditorListItem}" />
+        <Style TargetType="ComboBox" BasedOn="{StaticResource EditorComboBox}" />
+        <Style TargetType="ComboBoxItem" BasedOn="{StaticResource EditorComboBoxItem}" />
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+        </Style>
+        <Style x:Key="InputHint" TargetType="TextBlock" BasedOn="{StaticResource Caption}">
+            <Setter Property="Visibility" Value="Collapsed" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Style.Triggers>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Tag.Text, RelativeSource={RelativeSource Self}}" Value="" />
+                        <Condition Binding="{Binding Tag.IsReadOnly, RelativeSource={RelativeSource Self}}" Value="False" />
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Visibility" Value="Visible" />
+                </MultiDataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <local:WritingWorkspace>
+            <Border Style="{StaticResource EditorPanel}" local:WritingWorkspace.NavigationWidth="148">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="诗集" FontSize="17" FontWeight="SemiBold" Margin="3,2,0,10" />
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Button x:Name="NewCollectionButton" Content="新建诗集" Click="NewCollection" Style="{StaticResource EditorButton}" />
+                        <UniformGrid Columns="2" Margin="0,5,0,0">
+                            <Button x:Name="RenameCollectionButton" Content="改名" Click="RenameCollection"
+                                    Style="{StaticResource EditorButton}" Margin="0,0,3,0" IsEnabled="False" />
+                            <Button x:Name="DeleteCollectionButton" Content="删除" AutomationProperties.Name="删除诗集"
+                                    Click="DeleteCollection" Style="{StaticResource EditorButton}" Margin="3,0,0,0" IsEnabled="False" />
+                        </UniformGrid>
+                    </StackPanel>
+                    <ListBox x:Name="Collections" AutomationProperties.Name="诗集和收藏" SelectionChanged="CollectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource EditorPanel}" local:WritingWorkspace.NavigationWidth="170"
+                    local:WritingWorkspace.CompactHeight="200">
+                <DockPanel>
+                    <TextBlock x:Name="CollectionHeading" DockPanel.Dock="Top" FontSize="17" FontWeight="SemiBold"
+                               TextTrimming="CharacterEllipsis" Margin="3,2,0,10" />
+                    <ComboBox x:Name="TagFilter" DockPanel.Dock="Top" Margin="0,0,0,5"
+                              AutomationProperties.Name="按文章标签筛选" SelectionChanged="TagFilterChanged" />
+                    <ComboBox x:Name="GenreFilter" DockPanel.Dock="Top" AutomationProperties.Name="按体裁筛选"
+                              DisplayMemberPath="Label" Height="29" SelectionChanged="FilterChanged" Margin="0,0,0,8" />
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Button x:Name="NewPoemButton" Content="新建诗作" Click="NewPoem" Style="{StaticResource EditorButton}"
+                                Background="{DynamicResource SelectedBrush}" BorderBrush="{DynamicResource FocusBrush}" />
+                        <Button x:Name="RandomButton" Content="随机读诗" Click="RandomPoem"
+                                Style="{StaticResource EditorButton}" Margin="0,5,0,0" />
+                    </StackPanel>
+                    <Grid>
+                        <TextBlock x:Name="EmptyPoems" Style="{StaticResource Caption}" TextWrapping="Wrap"
+                                   VerticalAlignment="Top" Margin="4,6,0,0" IsHitTestVisible="False" />
+                        <ListBox x:Name="PoemList" SelectionChanged="PoemChanged" AutomationProperties.Name="诗作列表">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Right" Text="{Binding FavoriteMark}"
+                                                   Foreground="{DynamicResource FocusBrush}" Margin="4,0,0,0" />
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding DisplayTitle}" TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding DisplayGenre}" Style="{StaticResource Caption}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <Border Style="{StaticResource EditorPanel}" Padding="15,12">
+                <Grid>
+                    <TextBlock x:Name="EmptyReader" Text="选择或新建一首诗" Style="{StaticResource Caption}"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <Grid x:Name="PoemPane" Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <DockPanel Margin="0,0,0,9">
+                            <Button Content="返回诗作列表" DockPanel.Dock="Left" Click="BackToPoems"
+                                    Style="{StaticResource EditorButton}" FontSize="12" />
+                            <Button x:Name="DeletePoemButton" DockPanel.Dock="Right" Content="删除诗作" Click="DeletePoem"
+                                    Style="{StaticResource EditorButton}" FontSize="12" />
+                            <Button x:Name="FavoriteButton" DockPanel.Dock="Right" Content="收藏" Click="ToggleFavorite"
+                                    Style="{StaticResource EditorButton}" FontSize="12" Margin="0,0,5,0" />
+                        </DockPanel>
+                        <WrapPanel Grid.Row="1" Margin="0,0,0,4">
+                            <StackPanel Orientation="Horizontal" Margin="0,0,8,5">
+                                <TextBlock Text="体裁" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <ComboBox x:Name="GenreChoice" AutomationProperties.Name="诗作体裁" DisplayMemberPath="Label"
+                                          Width="96" Height="28" SelectionChanged="MetadataChanged" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,8,5">
+                                <TextBlock Text="排版" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <ComboBox x:Name="LayoutChoice" AutomationProperties.Name="诗作排版" DisplayMemberPath="Label"
+                                          Width="96" Height="28" SelectionChanged="MetadataChanged" />
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                                <TextBlock Text="诗集" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,4,0" />
+                                <ComboBox x:Name="CollectionChoice" AutomationProperties.Name="所属诗集" DisplayMemberPath="Name"
+                                          Width="108" Height="28" SelectionChanged="MetadataChanged" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <Grid Grid.Row="2" Margin="0,0,0,8">
+                            <TextBox x:Name="PoemTitle" AutomationProperties.Name="诗歌标题"
+                                     TextChanged="TextEdited" FontSize="19" FontWeight="SemiBold" />
+                            <TextBlock Text="标题" Tag="{Binding ElementName=PoemTitle}" Style="{StaticResource InputHint}"
+                                       VerticalAlignment="Center" Margin="12,0,0,0" />
+                        </Grid>
+                        <local:MarkdownEditor x:Name="WorkEditor" Grid.Row="3" Margin="0,8,0,0" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+        </local:WritingWorkspace>
+
+        <DockPanel Grid.Row="1" Margin="2,6,0,0">
+            <Button x:Name="RetryPoemButton" DockPanel.Dock="Right" Content="重试保存" Click="RetrySave"
+                    Style="{StaticResource EditorButton}" Visibility="Collapsed" Margin="6,0,0,0" />
+            <TextBlock x:Name="PoetryStatus" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                       Style="{StaticResource Caption}" VerticalAlignment="Center" />
+        </DockPanel>
+    </Grid>
+</UserControl>

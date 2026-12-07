@@ -1,0 +1,96 @@
+<UserControl x:Class="LocalWriter.ThemeEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        FontFamily="Microsoft YaHei UI" FontSize="14"
+        Background="{DynamicResource WindowBrush}" Foreground="{DynamicResource TextBrush}">
+    <UserControl.Resources>
+        <Style TargetType="TextBox" BasedOn="{StaticResource EditorTextBox}" />
+        <Style x:Key="FieldLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MutedBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+    </UserControl.Resources>
+    <Grid Margin="19">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="14" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Margin="0,0,10,0">
+                <Label Content="主题名称" Target="{Binding ElementName=ThemeName}" Padding="0,0,0,4"
+                       Foreground="{DynamicResource MutedBrush}" />
+                <TextBox x:Name="ThemeName" Margin="0,0,0,14" MaxLength="48" FontSize="16" />
+                <TextBlock Text="页边" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,5,0"><TextBlock Text="上" Style="{StaticResource FieldLabel}" /><TextBox x:Name="TopEdge" AutomationProperties.Name="上页边" /></StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,5,0"><TextBlock Text="右" Style="{StaticResource FieldLabel}" /><TextBox x:Name="RightEdge" AutomationProperties.Name="右页边" /></StackPanel>
+                    <StackPanel Grid.Column="2" Margin="0,0,5,0"><TextBlock Text="下" Style="{StaticResource FieldLabel}" /><TextBox x:Name="BottomEdge" AutomationProperties.Name="下页边" /></StackPanel>
+                    <StackPanel Grid.Column="3"><TextBlock Text="左" Style="{StaticResource FieldLabel}" /><TextBox x:Name="LeftEdge" AutomationProperties.Name="左页边" /></StackPanel>
+                </Grid>
+                <TextBlock Text="背景" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <WrapPanel Margin="0,0,0,8">
+                    <Button x:Name="ImageButton" Content="选择本地图片…" Click="ChooseImage" Style="{StaticResource EditorButton}" Margin="0,0,6,0" />
+                    <Button x:Name="ClearImageButton" Content="移除图片" Click="ClearImage" Style="{StaticResource EditorButton}" />
+                </WrapPanel>
+                <TextBlock x:Name="ImageName" Style="{StaticResource FieldLabel}" TextWrapping="Wrap" Margin="0,0,0,6" />
+                <Label Content="背景色" Target="{Binding ElementName=BackgroundColor}" Foreground="{DynamicResource MutedBrush}" Padding="0,0,0,4" />
+                <TextBox x:Name="BackgroundColor" Margin="0,0,0,14" />
+                <TextBlock Text="文字与界面颜色" FontWeight="SemiBold" Margin="0,0,0,5" />
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                    <StackPanel Margin="0,0,6,0">
+                        <Label Content="正文" Target="{Binding ElementName=TextColor}" Foreground="{DynamicResource MutedBrush}" Padding="0,0,0,4" />
+                        <TextBox x:Name="TextColor" Margin="0,0,0,7" />
+                        <Label Content="面板" Target="{Binding ElementName=PanelColor}" Foreground="{DynamicResource MutedBrush}" Padding="0,0,0,4" />
+                        <TextBox x:Name="PanelColor" Margin="0,0,0,7" />
+                        <Label Content="命中背景" Target="{Binding ElementName=HitColor}" Foreground="{DynamicResource MutedBrush}" Padding="0,0,0,4" />
+                        <TextBox x:Name="HitColor" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1">
+                        <Label Content="次要文字" Target="{Binding ElementName=MutedColor}" Foreground="{DynamicResource MutedBrush}" Padding="0,0,0,4" />
+                        <TextBox x:Name="MutedColor" Margin="0,0,0,7" />
+                        <Label Content="强调色" Target="{Binding ElementName=AccentColor}" Foreground="{DynamicResource MutedBrush}" Padding="0,0,0,4" />
+                        <TextBox x:Name="AccentColor" Margin="0,0,0,7" />
+                        <Label Content="命中文字" Target="{Binding ElementName=HitTextColor}" Foreground="{DynamicResource MutedBrush}" Padding="0,0,0,4" />
+                        <TextBox x:Name="HitTextColor" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+        <DockPanel Grid.Column="2">
+            <TextBlock DockPanel.Dock="Top" Text="主题预览" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <Border x:Name="Preview" BorderThickness="1" BorderBrush="{DynamicResource BorderBrush}" CornerRadius="8"
+                    Background="{DynamicResource BackdropBrush}">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <Border x:Name="PreviewCard" Background="{DynamicResource CardBrush}" Padding="12"
+                            CornerRadius="7">
+                        <StackPanel TextElement.Foreground="{DynamicResource TextBrush}">
+                            <TextBlock Text="雨夜记事" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock Text="日记 · 作品阅读" Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,12" TextWrapping="Wrap" />
+                            <TextBlock TextWrapping="Wrap"><Run Text="雨落檐前，"/><Run Text="灯亮了" Foreground="{DynamicResource SearchMarkTextBrush}" Background="{DynamicResource SearchMarkBrush}" /><Run Text="。"/></TextBlock>
+                        </StackPanel>
+                    </Border>
+                </ScrollViewer>
+            </Border>
+        </DockPanel>
+        <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,10,0,0">
+            <WrapPanel DockPanel.Dock="Right" VerticalAlignment="Bottom" Margin="8,0,0,0">
+                <Button x:Name="SaveButton" Content="保存并应用" Click="SaveTheme" IsDefault="True" Style="{StaticResource EditorButton}"
+                        Margin="0,0,7,0" Background="{DynamicResource SelectedBrush}" BorderBrush="{DynamicResource FocusBrush}" />
+                <Button Content="取消" Click="CancelEdit" Style="{StaticResource EditorButton}" />
+            </WrapPanel>
+            <TextBlock x:Name="Validation" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" />
+        </DockPanel>
+    </Grid>
+</UserControl>

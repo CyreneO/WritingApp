@@ -1,0 +1,87 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DrawingImage x:Key="CyreneFloralSprig">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <GeometryDrawing Brush="Transparent" Geometry="M0,0 H170 V26 H0 Z" />
+                <GeometryDrawing Geometry="M4,24 C17,21 18,12 37,13 C60,15 72,23 96,17 C119,11 130,15 164,8
+                                           M35,13 Q45,12 51,6 M59,16 Q73,16 80,23 M94,17 Q108,14 112,6
+                                           M120,14 Q133,15 138,21 M145,12 Q153,10 156,4">
+                    <GeometryDrawing.Pen>
+                        <Pen Brush="#BC5E94" Thickness="1.15" StartLineCap="Round" EndLineCap="Round" />
+                    </GeometryDrawing.Pen>
+                </GeometryDrawing>
+                <GeometryDrawing Brush="#DFA6C8"
+                                 Geometry="M18,19 Q14,10 24,7 Q25,14 18,19 Z M43,14 Q50,13 58,19 Q50,24 43,14 Z
+                                           M70,18 Q70,11 79,9 Q77,16 70,18 Z M100,16 Q105,21 113,22 Q107,25 100,16 Z
+                                           M126,14 Q131,7 140,7 Q135,13 126,14 Z M143,12 Q150,13 151,17 Q146,17 143,12 Z" />
+                <GeometryDrawing Brush="#DD8BB7"
+                                 Geometry="M37,10 C28,9 27,3 32,3 Q35,2 37,6 Q38,0 43,2 Q47,5 43,8
+                                           Q50,7 49,12 Q47,17 42,14 Q45,20 40,21 Q35,22 35,16 Q31,21 27,17
+                                           Q24,12 32,12 Q32,9 37,10 Z
+                                           M95,15 Q91,8 96,7 Q100,5 100,12 Q104,7 108,11 Q110,15 104,17
+                                           Q109,20 105,23 Q102,25 99,20 Q99,25 94,23 Q91,21 95,18 Q89,19 89,15 Q90,12 95,15 Z" />
+                <GeometryDrawing Brush="#F2AFD0"
+                                 Geometry="M52,7 C52,1 60,1 60,5 Q59,9 52,7 Z M76,21 Q83,18 86,23 Q85,26 79,25 Z
+                                           M111,7 C109,1 118,1 120,4 Q117,9 111,7 Z M136,20 Q142,16 146,20 Q147,24 143,24 Q140,24 136,20 Z
+                                           M156,6 Q154,1 159,1 Q164,1 162,4 Q159,8 156,6 Z" />
+                <GeometryDrawing Brush="#FFF4F9" Geometry="M40,11 A2,2 0 1 1 36,11 A2,2 0 1 1 40,11 Z
+                                                            M102,17 A1.6,1.6 0 1 1 98.8,17 A1.6,1.6 0 1 1 102,17 Z" />
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <Style x:Key="CyreneCornerSprig" TargetType="Image">
+        <Setter Property="Source" Value="{StaticResource CyreneFloralSprig}" />
+        <Setter Property="Stretch" Value="Uniform" />
+        <Setter Property="Width" Value="164" />
+        <Setter Property="Height" Value="25" />
+    </Style>
+
+    <ControlTemplate x:Key="HomeFloralFrameTemplate" TargetType="Control">
+        <Grid ClipToBounds="True">
+            <Border Margin="10,8" BorderThickness="1" CornerRadius="18">
+                <Border.BorderBrush>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#C7BA568C" Offset="0" />
+                        <GradientStop Color="#A9E28FB9" Offset="0.5" />
+                        <GradientStop Color="#C4AA68BA" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.BorderBrush>
+            </Border>
+            <Border Margin="13,11" BorderThickness="1" BorderBrush="#8CFFF4FA" CornerRadius="15" />
+            <Image Style="{StaticResource CyreneCornerSprig}" HorizontalAlignment="Left" VerticalAlignment="Top"
+                   Margin="10,1,0,0" />
+            <Image Style="{StaticResource CyreneCornerSprig}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                   Margin="0,1,10,0">
+                <Image.LayoutTransform>
+                    <ScaleTransform ScaleX="-1" />
+                </Image.LayoutTransform>
+            </Image>
+            <Image Style="{StaticResource CyreneCornerSprig}" Width="108" Height="16"
+                   HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="10,0,0,2">
+                <Image.LayoutTransform>
+                    <ScaleTransform ScaleY="-1" />
+                </Image.LayoutTransform>
+            </Image>
+            <Image Style="{StaticResource CyreneCornerSprig}" Width="108" Height="16"
+                   HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,2">
+                <Image.LayoutTransform>
+                    <ScaleTransform ScaleX="-1" ScaleY="-1" />
+                </Image.LayoutTransform>
+            </Image>
+            <Image Style="{StaticResource CyreneCornerSprig}" Width="92" Height="14"
+                   HorizontalAlignment="Left" VerticalAlignment="Center" Margin="3,0,0,0">
+                <Image.LayoutTransform>
+                    <RotateTransform Angle="90" />
+                </Image.LayoutTransform>
+            </Image>
+            <Image Style="{StaticResource CyreneCornerSprig}" Width="92" Height="14"
+                   HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,3,0">
+                <Image.LayoutTransform>
+                    <RotateTransform Angle="-90" />
+                </Image.LayoutTransform>
+            </Image>
+        </Grid>
+    </ControlTemplate>
+</ResourceDictionary>

@@ -1,0 +1,22 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="WindowBrush" Color="#F5F2EB" />
+    <SolidColorBrush x:Key="HeaderBrush" Color="#FBF9F4" />
+    <SolidColorBrush x:Key="CardBrush" Color="#FFFDF8" />
+    <SolidColorBrush x:Key="EditorPanelBrush" Color="#FFFDF8" />
+    <SolidColorBrush x:Key="TextBrush" Color="#272924" />
+    <SolidColorBrush x:Key="MutedBrush" Color="#5B5D53" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#DCD7CB" />
+    <SolidColorBrush x:Key="FocusBrush" Color="#725336" />
+    <SolidColorBrush x:Key="SearchMarkBrush" Color="#F3D99F" />
+    <SolidColorBrush x:Key="SearchMarkTextBrush" Color="#32230F" />
+    <SolidColorBrush x:Key="HoverBrush" Color="#F2EBDF" />
+    <SolidColorBrush x:Key="TrackBrush" Color="#EFEAE1" />
+    <SolidColorBrush x:Key="SelectedBrush" Color="#FFFDF8" />
+    <SolidColorBrush x:Key="SelectedTextBrush" Color="#593D24" />
+    <SolidColorBrush x:Key="IconTileBrush" Color="#F1EDE4" />
+    <SolidColorBrush x:Key="DiaryAccent" Color="#88533E" />
+    <SolidColorBrush x:Key="BlogAccent" Color="#416963" />
+    <SolidColorBrush x:Key="NovelAccent" Color="#565E87" />
+    <SolidColorBrush x:Key="PoemAccent" Color="#745774" />
+</ResourceDictionary>

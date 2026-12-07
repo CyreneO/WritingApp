@@ -1,0 +1,19 @@
+{
+  "id": "light",
+  "name": "浅色",
+  "version": 1,
+  "margins": {
+    "top": 24,
+    "right": 24,
+    "bottom": 16,
+    "left": 24
+  },
+  "backgroundColor": "#F5F2EB",
+  "image": null,
+  "textColor": "#272924",
+  "mutedColor": "#5B5D53",
+  "panelColor": "#FFFDF8",
+  "accentColor": "#725336",
+  "hitColor": "#F3D99F",
+  "hitTextColor": "#32230F"
+}

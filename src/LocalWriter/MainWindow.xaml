@@ -1,0 +1,182 @@
+<Window x:Class="LocalWriter.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:LocalWriter"
+        xml:lang="zh-CN" Title="本地写作" Width="1180" Height="760" MinWidth="480" MinHeight="420"
+        UseLayoutRounding="True" WindowStartupLocation="CenterScreen"
+        FontFamily="Microsoft YaHei UI" FontSize="14"
+        Background="{DynamicResource BackdropBrush}" Foreground="{DynamicResource TextBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBrush}"
+                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid MaxWidth="824" Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <Border Width="34" Height="34" Background="{DynamicResource IconTileBrush}" CornerRadius="8">
+                        <Path Data="{StaticResource BookMarkIcon}" Stroke="{DynamicResource FocusBrush}" StrokeThickness="1.5"
+                              Width="19" Height="17" Stretch="Uniform" StrokeLineJoin="Round" />
+                    </Border>
+                    <TextBlock Text="本地写作" Margin="10,0,0,0" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+                </StackPanel>
+                <DockPanel Grid.Column="1" x:Name="LibraryButtons" Margin="8,0" VerticalAlignment="Center">
+                    <Button x:Name="DataButton" DockPanel.Dock="Right" Content="数据 ▾" Click="ShowDataMenu"
+                            Style="{StaticResource EditorButton}" Margin="4,0,0,0">
+                        <Button.ContextMenu>
+                            <ContextMenu Placement="Bottom">
+                                <MenuItem Header="导出单篇…" Click="ExportOne" />
+                                <MenuItem Header="全部导出…" Click="ExportAll" />
+                                <Separator />
+                                <MenuItem Header="备份数据库…" Click="BackupDatabase" />
+                                <MenuItem Header="从备份恢复…" Click="RestoreDatabase" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <Button x:Name="TagsButton" DockPanel.Dock="Right" Content="标签" Click="EditTags"
+                            Margin="4,0,0,0" Style="{StaticResource EditorButton}" Visibility="Collapsed" />
+                    <Grid x:Name="SearchField" MaxWidth="285">
+                        <TextBox x:Name="TopSearchInput" Padding="24,4,4,4" AutomationProperties.Name="搜索作品"
+                                 TextChanged="SearchTextChanged" PreviewKeyDown="SearchFieldKeyDown"
+                                 Style="{StaticResource EditorTextBox}" />
+                        <Path Data="M 9,9 A 4,4 0 1 0 3,3 A 4,4 0 1 0 9,9 M 9,9 L 13,13"
+                              Stroke="{DynamicResource MutedBrush}" StrokeThickness="1.3" Width="14" Height="14"
+                              Stretch="Uniform" IsHitTestVisible="False" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="5,0,0,0" />
+                        <TextBlock Text="搜索" IsHitTestVisible="False" Foreground="{DynamicResource MutedBrush}"
+                                   Margin="25,0,3,0" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=TopSearchInput}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </DockPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="SettingsButton" Content="设置" Click="ShowSettings" Margin="0,0,4,0"
+                            Style="{StaticResource EditorButton}" />
+                    <Button x:Name="ThemeButton" Content="主题库" Click="ShowThemeLibrary"
+                            Style="{StaticResource EditorButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Control x:Name="HomeFloralFrame" Grid.Row="1" Template="{DynamicResource HomeFloralFrameTemplate}"
+                 Visibility="{Binding Visibility, ElementName=HomePanel}" IsHitTestVisible="False" Focusable="False" />
+        <local:HomeEntryPanel x:Name="HomePanel" Grid.Row="1" PageInsets="{DynamicResource PageMargin}"
+                              PreferredCardHeight="{DynamicResource HomePreferredCardHeight}">
+            <TextBlock x:Name="HomeHeading" Text="写作首页" FontSize="32" FontWeight="SemiBold"
+                       AutomationProperties.HeadingLevel="Level1" />
+            <Button x:Name="DiaryCard" Content="日记" Tag="{StaticResource DiaryIcon}" Foreground="{DynamicResource DiaryAccent}"
+                    local:HomeCardContent.Artwork="{DynamicResource DiaryCardArtwork}"
+                    Style="{StaticResource WritingCard}" Click="OpenSection" />
+            <Button x:Name="BlogCard" Content="博客" Tag="{StaticResource BlogIcon}" Foreground="{DynamicResource BlogAccent}"
+                    local:HomeCardContent.Artwork="{DynamicResource BlogCardArtwork}"
+                    Style="{StaticResource WritingCard}" Click="OpenSection" />
+            <Button x:Name="NovelCard" Content="小说" Tag="{StaticResource NovelIcon}" Foreground="{DynamicResource NovelAccent}"
+                    local:HomeCardContent.Artwork="{DynamicResource NovelCardArtwork}"
+                    Style="{StaticResource WritingCard}" Click="OpenSection" />
+            <Button x:Name="PoemCard" Content="诗歌" Tag="{StaticResource PoemIcon}" Foreground="{DynamicResource PoemAccent}"
+                    local:HomeCardContent.Artwork="{DynamicResource PoemCardArtwork}"
+                    Style="{StaticResource WritingCard}" Click="OpenSection" />
+        </local:HomeEntryPanel>
+
+        <Grid x:Name="PageCanvas" Grid.Row="1" Margin="{DynamicResource PageMargin}">
+            <Grid x:Name="DiaryShell" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button x:Name="BackFromDiary" Content="返回首页" Click="ReturnFromDiary"
+                            Style="{StaticResource BackButtonStyle}" VerticalAlignment="Center" />
+                    <TextBlock Text="日记" FontSize="25" FontWeight="SemiBold" Margin="15,0,0,0"
+                               AutomationProperties.HeadingLevel="Level1" VerticalAlignment="Center" />
+                </StackPanel>
+                <ScrollViewer x:Name="DiaryScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ContentControl x:Name="DiaryHost" MinHeight="{Binding ViewportHeight, ElementName=DiaryScroll}"
+                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                </ScrollViewer>
+            </Grid>
+            <Grid x:Name="BlogShell" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button x:Name="BackFromBlog" Content="返回首页" Click="ReturnFromBlog"
+                            Style="{StaticResource BackButtonStyle}" VerticalAlignment="Center" />
+                    <TextBlock Text="博客" FontSize="25" FontWeight="SemiBold" Margin="15,0,0,0"
+                               AutomationProperties.HeadingLevel="Level1" VerticalAlignment="Center" />
+                </StackPanel>
+                <ScrollViewer x:Name="BlogScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+                    <ContentControl x:Name="BlogHost" MinHeight="{Binding ViewportHeight, ElementName=BlogScroll}"
+                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                </ScrollViewer>
+            </Grid>
+            <Grid x:Name="NovelShell" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button x:Name="BackFromNovel" Content="返回首页" Click="ReturnFromNovel"
+                            Style="{StaticResource BackButtonStyle}" VerticalAlignment="Center" />
+                    <TextBlock Text="小说" FontSize="25" FontWeight="SemiBold" Margin="15,0,0,0"
+                               AutomationProperties.HeadingLevel="Level1" VerticalAlignment="Center" />
+                </StackPanel>
+                <ScrollViewer x:Name="NovelScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+                    <ContentControl x:Name="NovelHost" MinHeight="{Binding ViewportHeight, ElementName=NovelScroll}"
+                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                </ScrollViewer>
+            </Grid>
+            <Grid x:Name="PoetryShell" Visibility="Collapsed">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Button x:Name="BackFromPoetry" Content="返回首页" Click="ReturnFromPoetry"
+                            Style="{StaticResource BackButtonStyle}" VerticalAlignment="Center" />
+                    <TextBlock Text="诗歌" FontSize="25" FontWeight="SemiBold" Margin="15,0,0,0"
+                               AutomationProperties.HeadingLevel="Level1" VerticalAlignment="Center" />
+                </StackPanel>
+                <ScrollViewer x:Name="PoetryScroll" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+                    <ContentControl x:Name="PoetryHost" MinHeight="{Binding ViewportHeight, ElementName=PoetryScroll}"
+                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+        <DockPanel x:Name="SearchCanvas" Grid.Row="1" Visibility="Collapsed" Background="{DynamicResource BackdropBrush}">
+            <Button Content="返回" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="14,10,0,0"
+                    Style="{StaticResource BackButtonStyle}" Click="DismissSearch" />
+            <ContentControl x:Name="SearchHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+        </DockPanel>
+        <Grid x:Name="RouteCanvas" Grid.Row="1" Visibility="Collapsed" Background="{DynamicResource BackdropBrush}">
+            <Grid Margin="14">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,9">
+                    <Button Content="返回" Click="ReturnPage" DockPanel.Dock="Left" Style="{StaticResource BackButtonStyle}" />
+                    <TextBlock x:Name="RouteTitle" FontSize="21" FontWeight="SemiBold"
+                               Margin="12,0,0,0" VerticalAlignment="Center" />
+                </DockPanel>
+                <ContentControl x:Name="RouteHost" Grid.Row="1" HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch" />
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>

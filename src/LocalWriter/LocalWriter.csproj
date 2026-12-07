@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <RuntimeFrameworkVersion>10.0.15</RuntimeFrameworkVersion>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <AssemblyName>本地写作</AssemblyName>
+    <RootNamespace>LocalWriter</RootNamespace>
+    <Product>本地写作</Product>
+    <Description>Windows 本地写作软件</Description>
+    <Version>1.4.5</Version>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="[1.6.0]" />
+    <EmbeddedResource Include="Themes/light.json;Themes/dark.json;Themes/Cyrene/cyrene.json;CalendarData/Qingming.txt" />
+    <EmbeddedResource Include="Themes/Cyrene/fate-arrow.jpg" Condition="Exists('Themes/Cyrene/fate-arrow.jpg')" />
+    <EmbeddedResource Include="Themes/Cyrene/*-scene.png" />
+    <None Update="Themes/Cyrene/来源与色板.md" CopyToPublishDirectory="PreserveNewest" />
+    <None Update="Licenses/Markdig.txt" CopyToPublishDirectory="PreserveNewest" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="[10.0.15]" />
+    <InternalsVisibleTo Include="LocalWriter.Stage1Checks" />
+  </ItemGroup>
+</Project>

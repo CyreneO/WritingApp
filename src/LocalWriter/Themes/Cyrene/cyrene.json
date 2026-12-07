@@ -1,0 +1,14 @@
+{
+  "id": "cyrene",
+  "name": "昔涟",
+  "version": 1,
+  "margins": { "top": 26, "right": 28, "bottom": 20, "left": 28 },
+  "backgroundColor": "#F8C3DF",
+  "image": null,
+  "textColor": "#3C2252",
+  "mutedColor": "#51326B",
+  "panelColor": "#FFF9FF",
+  "accentColor": "#73265F",
+  "hitColor": "#EDB0D3",
+  "hitTextColor": "#3C2252"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dark",
+  "name": "深色",
+  "version": 1,
+  "margins": {
+    "top": 24,
+    "right": 24,
+    "bottom": 16,
+    "left": 24
+  },
+  "backgroundColor": "#211F1B",
+  "image": null,
+  "textColor": "#F5F0E6",
+  "mutedColor": "#C7C0B4",
+  "panelColor": "#2F2C26",
+  "accentColor": "#D4AB7A",
+  "hitColor": "#695032",
+  "hitTextColor": "#FFF0D0"
+}
